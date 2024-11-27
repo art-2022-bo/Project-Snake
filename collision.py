@@ -78,7 +78,7 @@ while run:
     for border in borders:
         if player.colliderect(border):
             draw_text("Game Over", font, text_color, 250, 250)
-            #run = False
+            game_play = False
 
  #draw rectangles/borders
     pygame.draw.rect(window, RED, border_top)
