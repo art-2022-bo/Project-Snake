@@ -1,4 +1,5 @@
 import pygame
+import random
 
 pygame.init()
 
@@ -23,3 +24,9 @@ def draw_grid():
         for pixel_y in range(0, window_height, 50):
             rect = pygame.Rect(pixel_x, pixel_y, 50, 50)
             pygame.draw.rect(window, "#FFFFFF", rect, 1)
+
+def generate_fruit():
+    apple_image = pygame.image.load("resources/apple.png")
+    fruit_x = int(random.randint(0, window_width )/50) * 50
+    fruit_y = int(random.randint(0, window_height)/50) * 50
+    return (apple_image, fruit_x, fruit_y)
