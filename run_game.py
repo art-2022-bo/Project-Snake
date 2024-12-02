@@ -9,6 +9,7 @@ game_play = False
 x_pos = 350
 y_pos = 350
 speed = 1
+snake_length = 2
 run = True
 
 while run:
