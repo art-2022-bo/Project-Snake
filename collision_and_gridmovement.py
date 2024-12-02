@@ -1,6 +1,5 @@
 import pygame
 from sys import exit
-import random
 
 pygame.init()
 
@@ -60,16 +59,6 @@ grid_y = starting_y / block_size
 #player = pygame.draw.circle(window, RED, (starting_x, starting_y), 10)
 player = pygame.Rect(starting_x, starting_y, block_size, block_size)
 
-# adding the fruit
-# loading the apple
-apple = pygame.image.load("apple.png")
-
-# get a rectangle surrounding the apple image
-apple_rect = apple.get_rect()
-
-# random position the apple image
-x_random = int(random.randint(0, window_width)/block_size) * block_size
-y_random = int(random.randint(0, window_height)/block_size) * block_size
 
 ### THE GAME ###
 
@@ -85,9 +74,6 @@ while run:
     if game_play:
         # pygame.draw.circle(window, RED, (starting_x, starting_y), 10)
         pygame.draw.rect(window, RED, player)
-
-        # add the apple to the window
-        window.blit(apple, (x_random - 7, y_random)) #adds the apple close to the center of a grid 
         
         keys = pygame.key.get_pressed()
         for event in pygame.event.get():

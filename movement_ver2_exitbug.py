@@ -22,7 +22,7 @@ block_size = 50
 starting_x = 350
 starting_y = 350
 
-player = pygame.Rect((starting_x, starting_y, 50, 50))
+player = pygame.Rect(starting_x, starting_y, block_size, block_size)
 grid_x = starting_x / block_size
 grid_y = starting_y / block_size
 
@@ -56,6 +56,11 @@ while run:
                     
                 player.x = grid_x * block_size
                 player.y = grid_y * block_size
+            
+            elif event.type == pygame.QUIT:
+                pygame.quit()  # changes to run = false, exits the while loop and cleans possible left-over resources
+                exit()
+                
     else:
         draw_text ("Press SPACE to start", font, text_color, 150, 250)
 
@@ -64,8 +69,8 @@ while run:
             if event.key == pygame.K_SPACE:     #Here the while checks if we press the space to start the game
                 game_play = True
         if event.type == pygame.QUIT:
-            pygame.quit()                   #changes to run = false, exits the while loop and cleans possible left-over resources
-            exit()                          # exist the program completely before running the line outside the for loop
+            pygame.quit()  # changes to run = false, exits the while loop and cleans possible left-over resources
+            exit()          # exist the program completely before running the line outside the for loop
             
     pygame.display.update()
 
