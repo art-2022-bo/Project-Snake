@@ -9,11 +9,9 @@ font = pygame.font.SysFont("arialblack", 40)
 
 # Game variables
 game_play = False
-head_x = 350
-head_y = 350
+head_x = 350  # Coordinates for the snakes head on the X-grid
+head_y = 350  # Coordinates for the snakes head on the Y-grid
 block_size = 50
-grid_x = head_x / block_size
-grid_y = head_y / block_size
 snake = [(head_x, head_y), (300, 300)]  # Snake represented as a list of segments (x, y)
 direction = "RIGHT"   # Initial direction
 score = 0
@@ -32,20 +30,20 @@ collision_border_right = pygame.Rect(750, 0, 50, 650)
 
 collision_borders = (collision_border_bot, collision_border_top, collision_border_right, collision_border_left)
 
-fruit_position = generate_fruit()
+fruit_position = generate_fruit(block_size, snake)
 
 # Game loop
 run = True
 while run:
     window.fill((0, 100, 0))
-    draw_grid()
+    draw_grid(block_size)
 
     if game_play:
         # Draw food here
         #pygame.draw.circle(window, (255, 255, 0), fruit_position, 10)
         window.blit(fruit_position[0], (fruit_position[1] - 7, fruit_position[2])) #adds the apple close to the center of a grid-cell
 
-        # Move the snake
+        # Constant movement of the snake? /Lamia
         head_x, head_y = snake[0]
         if direction == "UP":
             head_y -= block_size
@@ -63,9 +61,9 @@ while run:
         # Check if snake eats food
         if abs(head_x - fruit_position[1]) < 30 and abs(head_y - fruit_position[2]) < 30:
             score += 1
-            fruit_position = generate_fruit()
-        else: 
-            snake.pop()    
+            fruit_position = generate_fruit(block_size, snake)
+        else:
+            snake.pop()
 
         # Draw the snake, segment[0], segment[1] are the x and y coordinates of the segment. 
         for segment in snake:
@@ -92,7 +90,7 @@ while run:
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_SPACE:
                 game_play = True
-            if game_play:  # Change direction
+            if game_play:  # Control of the direction of Snake
                 if event.key == pygame.K_w or event.key == pygame.K_UP:
                     if direction != "DOWN":
                         direction = "UP"
@@ -114,4 +112,4 @@ while run:
     pygame.draw.rect(window, (255, 0, 0), border_right)
 
     pygame.display.update()
-    pygame.time.Clock().tick(5)  # Control game speed
+    pygame.time.Clock().tick(8)  # Controls Snake speed
