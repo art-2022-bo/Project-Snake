@@ -19,14 +19,20 @@ def draw_text(text, font, text_color, pixel_x, pixel_y):
     image = font.render(text, True, text_color)
     window.blit(image, (pixel_x, pixel_y))
 
-def draw_grid():
-    for pixel_x in range(0, window_width, 50):
-        for pixel_y in range(0, window_height, 50):
-            rect = pygame.Rect(pixel_x, pixel_y, 50, 50)
+def draw_grid(block_size):
+    for pixel_x in range(0, window_width, block_size):
+        for pixel_y in range(0, window_height, block_size):
+            rect = pygame.Rect(pixel_x, pixel_y, block_size, block_size)
             pygame.draw.rect(window, "#FFFFFF", rect, 1)
 
-def generate_fruit():
-    apple_image = pygame.image.load("resources/apple.png")
-    fruit_x = int(random.randint(0, window_width )/50) * 50
-    fruit_y = int(random.randint(0, window_height)/50) * 50
+def generate_fruit(block_size, snake):
+    apple_image = pygame.image.load("resources/apple.png")   # Does this image have to be loaded each time the function is called?
+    
+    fruit_x = int(random.randint(0, window_width )/block_size) * block_size
+    fruit_y = int(random.randint(0, window_height)/block_size) * block_size
+    
+    while (fruit_x, fruit_y) in snake:
+        fruit_x = int(random.randint(0, window_width) / block_size) * block_size
+        fruit_y = int(random.randint(0, window_height) / block_size) * block_size
+        
     return (apple_image, fruit_x, fruit_y)
