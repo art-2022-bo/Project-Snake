@@ -36,3 +36,7 @@ def generate_fruit(block_size, snake):
         fruit_y = int(random.randint(0, window_height) / block_size) * block_size
         
     return (apple_image, fruit_x, fruit_y)
+
+def generate_background():
+    background_image = pygame.image.load("background.png")
+    return background_image
