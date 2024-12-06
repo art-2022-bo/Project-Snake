@@ -1,6 +1,6 @@
 import pygame
 from sys import exit
-from window_and_text import draw_text, draw_grid, generate_fruit, window, text_color
+from window_and_text import draw_text, draw_grid, generate_fruit, generate_background, window, text_color
 
 pygame.init()
 
