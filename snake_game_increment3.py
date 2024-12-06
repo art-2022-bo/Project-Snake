@@ -64,6 +64,7 @@ while run:
             fruit_position = generate_fruit(block_size, snake)
         else:
             snake.pop()
+        draw_text(f"Score: {score}", font, text_color, 10, 10)
 
         # Draw the snake, segment[0], segment[1] are the x and y coordinates of the segment. 
         for segment in snake:
@@ -76,12 +77,31 @@ while run:
             head_y = 350
             snake = [(head_x, head_y), (300, 300)]
             direction = "RIGHT"
+            score = 0
         
         # Check for collisions (Have not gotten this to work, I think it has something to do with the snake head being a tuple, but idk)
-        #for border in collision_borders:
-         #   if new_head in collision_borders:
-          #      draw_text("Game Over", font, text_color, 250, 250)
-           #     game_play = False
+        snake_head = snake[0]
+
+        collision_with_border = any(border.collidepoint(snake_head) for border in collision_borders)
+
+        collision_with_body = snake_head in snake[1:]
+
+        if collision_with_border:
+            game_play = False
+            draw_text("Game Over", font, text_color, 250, 150)
+            head_x = 350
+            head_y = 350
+            snake = [(head_x, head_y), (300, 300)]
+            direction = "RIGHT"
+            score = 0
+        elif collision_with_body:
+            game_play = False
+            draw_text("You can't eat yourself stupid...", ("arialblack", 10), text_color, 250, 150)
+            head_x = 350
+            head_y = 350
+            snake = [(head_x, head_y), (300, 300)]
+            direction = "RIGHT"
+            score = 0
 
     else:
         draw_text("Press SPACE to start", font, text_color, 150, 250)
