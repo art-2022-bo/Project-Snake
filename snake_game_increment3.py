@@ -14,6 +14,7 @@ head_y = 350  # Coordinates for the snakes head on the Y-grid
 block_size = 50
 snake = [(head_x, head_y), (300, 300)]  # Snake represented as a list of segments (x, y)
 direction = "RIGHT"   # Initial direction
+changed_direction = False
 score = 0
 # speed = 2  # Speed of the snake
 # Create food and position
@@ -39,6 +40,7 @@ while run:
     draw_grid(block_size)
 
     if game_play:
+        changed_direction = False
         # Draw food here
         #pygame.draw.circle(window, (255, 255, 0), fruit_position, 10)
         window.blit(fruit_position[0], (fruit_position[1] - 7, fruit_position[2])) #adds the apple close to the center of a grid-cell
@@ -87,7 +89,7 @@ while run:
             score = 0
         elif collision_with_body:
             game_play = False
-            draw_text("You can't eat yourself stupid...", ("arialblack", 10), text_color, 250, 150)
+            draw_text("You can't eat yourself stupid...", font, text_color, 250, 150)
             head_x = 350
             head_y = 350
             snake = [(head_x, head_y), (300, 300)]
@@ -101,19 +103,23 @@ while run:
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_SPACE:
                 game_play = True
-            if game_play:  # Control of the direction of Snake
+            if game_play and not changed_direction:  # Control of the direction of Snake
                 if event.key == pygame.K_w or event.key == pygame.K_UP:
                     if direction != "DOWN":
                         direction = "UP"
-                if event.key == pygame.K_s or event.key == pygame.K_DOWN:
+                    changed_direction = True
+                elif event.key == pygame.K_s or event.key == pygame.K_DOWN:
                     if direction != "UP":
                         direction = "DOWN"
-                if event.key == pygame.K_a or event.key == pygame.K_LEFT:
+                    changed_direction = True
+                elif event.key == pygame.K_a or event.key == pygame.K_LEFT:
                     if direction != "RIGHT":
                         direction = "LEFT"
-                if event.key == pygame.K_d or event.key == pygame.K_RIGHT:
+                    changed_direction = True
+                elif event.key == pygame.K_d or event.key == pygame.K_RIGHT:
                     if direction != "LEFT":
                         direction = "RIGHT"
+                    changed_direction = True
         if event.type == pygame.QUIT:
             pygame.quit()
             exit()
