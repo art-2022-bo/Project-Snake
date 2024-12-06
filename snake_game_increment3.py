@@ -6,6 +6,7 @@ pygame.init()
 
 # Initialize font after pygame.init()
 font = pygame.font.SysFont("arialblack", 40)
+font_menu = pygame.font.SysFont("arialblack", 30)
 font_exit = pygame.font.SysFont("arialblack", 15)
 font_rules = pygame.font.SysFont("arialblack", 12)
 
@@ -119,7 +120,7 @@ while run:
         else:
             pygame.draw.rect(window, (250, 250, 250), start_button)
 
-        draw_text("START GAME", font, text_color, start_button.x + 15, start_button.y + 6)  
+        draw_text("START GAME", font_menu, text_color, start_button.x + 15, start_button.y + 6)  
 
         #creating rules button
         rules_button = pygame.Rect(240, 464, 248, 59)
@@ -129,7 +130,7 @@ while run:
         else:
             pygame.draw.rect(window, (250, 250, 250), rules_button)
 
-        draw_text("RULES", font, text_color, rules_button.x + 15, rules_button.y + 6)  
+        draw_text("RULES", font_menu, text_color, rules_button.x + 65, rules_button.y + 6)  
 
     elif game_play == False and rules == True:
         rules_image = pygame.image.load("rules_background.png")
