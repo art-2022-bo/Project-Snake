@@ -43,7 +43,7 @@ while run:
         #pygame.draw.circle(window, (255, 255, 0), fruit_position, 10)
         window.blit(fruit_position[0], (fruit_position[1] - 7, fruit_position[2])) #adds the apple close to the center of a grid-cell
 
-        # Constant movement of the snake? /Lamia
+        # Constant movement of the snake? /Lamia Yes exactly /Leo
         head_x, head_y = snake[0]
         if direction == "UP":
             head_y -= block_size
@@ -70,20 +70,11 @@ while run:
         for segment in snake:
             pygame.draw.rect(window, (0, 255, 0), (segment[0], segment[1], block_size, block_size))
 
-        if (head_x < 0 or head_x >= 750 or head_y < 0 or head_y >= 650 or new_head in snake[1:]):
-            game_play = False
-            draw_text("Game Over", font, text_color, 250, 150)
-            head_x = 350
-            head_y = 350
-            snake = [(head_x, head_y), (300, 300)]
-            direction = "RIGHT"
-            score = 0
         
-        # Check for collisions (Have not gotten this to work, I think it has something to do with the snake head being a tuple, but idk)
+        
+        # Check for collisions
         snake_head = snake[0]
-
         collision_with_border = any(border.collidepoint(snake_head) for border in collision_borders)
-
         collision_with_body = snake_head in snake[1:]
 
         if collision_with_border:
