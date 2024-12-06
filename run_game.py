@@ -8,6 +8,7 @@ pygame.init()
 # Initialize font after pygame.init()
 font = pygame.font.SysFont("arialblack", 30)
 font_exit = pygame.font.SysFont("arialblack", 15)
+font_rules = pygame.font.SysFont("arialblack", 12)
 
 # Game variables
 game_play = False
