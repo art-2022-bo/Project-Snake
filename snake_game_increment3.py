@@ -6,6 +6,8 @@ pygame.init()
 
 # Initialize font after pygame.init()
 font = pygame.font.SysFont("arialblack", 40)
+font_exit = pygame.font.SysFont("arialblack", 15)
+font_rules = pygame.font.SysFont("arialblack", 12)
 
 # Game variables
 game_play = False
@@ -14,7 +16,6 @@ head_y = 350  # Coordinates for the snakes head on the Y-grid
 block_size = 50
 snake = [(head_x, head_y), (300, 300)]  # Snake represented as a list of segments (x, y)
 direction = "RIGHT"   # Initial direction
-changed_direction = False
 score = 0
 # speed = 2  # Speed of the snake
 # Create food and position
@@ -33,18 +34,24 @@ collision_borders = (collision_border_bot, collision_border_top, collision_borde
 
 fruit_position = generate_fruit(block_size, snake)
 
+rules = False
+
 # Game loop
 run = True
 while run:
     window.fill((0, 100, 0))
-    draw_grid(block_size)
 
     if game_play:
-        changed_direction = False
+
+        draw_grid(block_size)
+        pygame.draw.rect(window, (255, 0, 0), border_top)
+        pygame.draw.rect(window, (255, 0, 0), border_bot)
+        pygame.draw.rect(window, (255, 0, 0), border_left)
+        pygame.draw.rect(window, (255, 0, 0), border_right)
         # Draw food here
         #pygame.draw.circle(window, (255, 255, 0), fruit_position, 10)
         window.blit(fruit_position[0], (fruit_position[1] - 7, fruit_position[2])) #adds the apple close to the center of a grid-cell
-
+        
         # Constant movement of the snake? /Lamia Yes exactly /Leo
         head_x, head_y = snake[0]
         if direction == "UP":
@@ -89,44 +96,102 @@ while run:
             score = 0
         elif collision_with_body:
             game_play = False
-            draw_text("You can't eat yourself stupid...", font, text_color, 250, 150)
+            draw_text("You can't eat yourself stupid...", ("arialblack", 10), text_color, 250, 150)
             head_x = 350
             head_y = 350
             snake = [(head_x, head_y), (300, 300)]
             direction = "RIGHT"
             score = 0
 
-    else:
-        draw_text("Press SPACE to start", font, text_color, 150, 250)
+    elif game_play == False and rules == False: 
+        # add the background to the menu
+        background_image = generate_background()
+        window.blit(background_image, (0, 0))
+
+        #getting the position of the mouse
+        mouse_x_pos, mouse_y_pos = pygame.mouse.get_pos()
+
+        #making start button
+        start_button = pygame.Rect(240, 376, 248, 59)
+
+        if start_button.x <= mouse_x_pos <= start_button.x + 248 and start_button.y <= mouse_y_pos <= start_button.y + 59:
+            pygame.draw.rect(window, (180, 180, 180), start_button)
+        else:
+            pygame.draw.rect(window, (250, 250, 250), start_button)
+
+        draw_text("START GAME", font, text_color, start_button.x + 15, start_button.y + 6)  
+
+        #creating rules button
+        rules_button = pygame.Rect(240, 464, 248, 59)
+
+        if rules_button.x <= mouse_x_pos <= rules_button.x + 248 and rules_button.y <= mouse_y_pos <= rules_button.y + 59:
+            pygame.draw.rect(window, (180, 180, 180), rules_button)
+        else:
+            pygame.draw.rect(window, (250, 250, 250), rules_button)
+
+        draw_text("RULES", font, text_color, rules_button.x + 15, rules_button.y + 6)  
+
+    elif game_play == False and rules == True:
+        rules_image = pygame.image.load("rules_background.png")
+        window.blit(rules_image, (0, 0))
+        exit_button = pygame.Rect(145, 146, 50, 38)
+
+        mouse_x_pos, mouse_y_pos = pygame.mouse.get_pos()
+                    
+        if exit_button.x <= mouse_x_pos <= exit_button.x + 50 and exit_button.y <= mouse_y_pos <= exit_button.y + 59:
+            pygame.draw.rect(window, (180, 180, 180), exit_button)
+        else:
+            pygame.draw.rect(window, (250, 250, 250), exit_button)
+
+        draw_text("EXIT", font_exit, text_color, exit_button.x + 5, exit_button.y + 7)
+        draw_text("Move the snake with the arrow keys,or with the keys W, A, S and D. ", font_rules, text_color, 150, 300)
+        draw_text("The snake can only move 90 degrees", font_rules, text_color, 150, 320)
+        draw_text("To grow the snake the snakes needs to eat the apples.", font_rules, text_color, 150, 340)
+        draw_text("To eat the apples the snake needs to collide with the apples", font_rules, text_color, 150, 360)
+        draw_text("If the snake eather craches into the sides of the map", font_rules, text_color, 150, 380)
+        draw_text("or craches into it's own body, then it's game over", font_rules, text_color, 150, 400)
+        draw_text("Good Luck!", font_rules, text_color, 150, 420)
+
 
     for event in pygame.event.get():
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            if start_button.collidepoint(event.pos):
+                game_play = True
+                
+            if rules_button.collidepoint(event.pos):
+                game_play = False
+                rules = True
+                #while rules:
+                        
+                for event in pygame.event.get():
+                    if event.type == pygame.MOUSEBUTTONDOWN:
+                        if exit_button.collidepoint(event.pos):
+                            game_play == False
+                            rules = False
+
+                    if event.type == pygame.QUIT:
+                        pygame.quit()
+                        exit()
+
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_SPACE:
                 game_play = True
-            if game_play and not changed_direction:  # Control of the direction of Snake
+            if game_play:  # Control of the direction of Snake
                 if event.key == pygame.K_w or event.key == pygame.K_UP:
                     if direction != "DOWN":
                         direction = "UP"
-                    changed_direction = True
-                elif event.key == pygame.K_s or event.key == pygame.K_DOWN:
+                if event.key == pygame.K_s or event.key == pygame.K_DOWN:
                     if direction != "UP":
                         direction = "DOWN"
-                    changed_direction = True
-                elif event.key == pygame.K_a or event.key == pygame.K_LEFT:
+                if event.key == pygame.K_a or event.key == pygame.K_LEFT:
                     if direction != "RIGHT":
                         direction = "LEFT"
-                    changed_direction = True
-                elif event.key == pygame.K_d or event.key == pygame.K_RIGHT:
+                if event.key == pygame.K_d or event.key == pygame.K_RIGHT:
                     if direction != "LEFT":
                         direction = "RIGHT"
-                    changed_direction = True
         if event.type == pygame.QUIT:
             pygame.quit()
             exit()
-    pygame.draw.rect(window, (255, 0, 0), border_top)
-    pygame.draw.rect(window, (255, 0, 0), border_bot)
-    pygame.draw.rect(window, (255, 0, 0), border_left)
-    pygame.draw.rect(window, (255, 0, 0), border_right)
 
     pygame.display.update()
     pygame.time.Clock().tick(8)  # Controls Snake speed
