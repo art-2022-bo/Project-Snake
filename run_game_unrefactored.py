@@ -1,13 +1,14 @@
 import pygame
 import random
 from sys import exit
-from window_and_text import draw_text, draw_grid, generate_fruit, generate_background, window, text_color
+from window_and_text import draw_text, draw_grid, generate_fruit, generate_background, generate_start_button, window, text_color
 
 pygame.init()
 
 # Initialize font after pygame.init()
 font = pygame.font.SysFont("arialblack", 30)
 font_exit = pygame.font.SysFont("arialblack", 15)
+font_rules = pygame.font.SysFont("arialblack", 12)
 
 # Game variables
 game_play = False
@@ -84,6 +85,7 @@ while run:
             direction = "RIGHT"
 
     elif game_play == False and rules == False: 
+        
         # add the background to the menu
         background_image = generate_background()
         window.blit(background_image, (0, 0))
@@ -100,6 +102,7 @@ while run:
             pygame.draw.rect(window, (250, 250, 250), start_button)
 
         draw_text("START GAME", font, text_color, start_button.x + 15, start_button.y + 6)  
+        
 
         #creating rules button
         rules_button = pygame.Rect(240, 464, 248, 59)
@@ -109,7 +112,7 @@ while run:
         else:
             pygame.draw.rect(window, (250, 250, 250), rules_button)
 
-        draw_text("RULES", font, text_color, rules_button.x + 15, rules_button.y + 6)  
+        draw_text("RULES", font, text_color, rules_button.x + 70, rules_button.y + 6)  
 
     elif game_play == False and rules == True:
         rules_image = pygame.image.load("rules_background.png")
@@ -124,7 +127,14 @@ while run:
             pygame.draw.rect(window, (250, 250, 250), exit_button)
 
         draw_text("EXIT", font_exit, text_color, exit_button.x + 5, exit_button.y + 7)
-
+        draw_text("Move the snake with the arrow keys,or with the keys W, A, S and D. ", font_rules, text_color, 150, 300)
+        draw_text("The snake can only move 90 degrees", font_rules, text_color, 150, 320)
+        draw_text("To grow the snake the snakes needs to eat the apples.", font_rules, text_color, 150, 340)
+        draw_text("To eat the apples the snake needs to collide with the apples", font_rules, text_color, 150, 360)
+        draw_text("If the snake eather craches into the sides of the map", font_rules, text_color, 150, 380)
+        draw_text("or craches into it's own body, then it's game over", font_rules, text_color, 150, 400)
+        draw_text("Good Luck!", font_rules, text_color, 150, 420)
+        
     for event in pygame.event.get():
         if event.type == pygame.MOUSEBUTTONDOWN:
             if start_button.collidepoint(event.pos):
@@ -144,18 +154,7 @@ while run:
                     if event.type == pygame.QUIT:
                         pygame.quit()
                         exit()
-
-                #rules_image = pygame.image.load("rules_background.png")
-                #rules_image = generate_rules_background()
-                #window.blit(rules_image, (0, 0))
-                """
-                exit_button_surface = pygame.Surface((248,59))
-                exit_button = pygame.Rect(240, 376, 248, 59)
-                if rules_button.x <= rules_button_x_pos <= rules_button.x + 248 and rules_button.y <= rules_button_y_pos <= rules_button.y + 59:
-                    pygame.draw.rect(window, (180, 180, 180), rules_button)
-                else:
-                    pygame.draw.rect(window, (250, 250, 250), rules_button)
-                    """
+                        
         if event.type == pygame.KEYDOWN:
             if game_play:  # Change direction
                 if event.key == pygame.K_w or event.key == pygame.K_UP:
