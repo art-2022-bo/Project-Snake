@@ -124,6 +124,13 @@ while run:
             pygame.draw.rect(window, (250, 250, 250), exit_button)
 
         draw_text("EXIT", font_exit, text_color, exit_button.x + 5, exit_button.y + 7)
+        draw_text("Move the snake with the arrow keys,or with the keys W, A, S and D. ", font_rules, text_color, 150, 300)
+        draw_text("The snake can only move 90 degrees", font_rules, text_color, 150, 320)
+        draw_text("To grow the snake the snakes needs to eat the apples.", font_rules, text_color, 150, 340)
+        draw_text("To eat the apples the snake needs to collide with the apples", font_rules, text_color, 150, 360)
+        draw_text("If the snake eather craches into the sides of the map", font_rules, text_color, 150, 380)
+        draw_text("or craches into it's own body, then it's game over", font_rules, text_color, 150, 400)
+        draw_text("Good Luck!", font_rules, text_color, 150, 420)
 
     for event in pygame.event.get():
         if event.type == pygame.MOUSEBUTTONDOWN:
