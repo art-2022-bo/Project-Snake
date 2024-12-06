@@ -17,6 +17,7 @@ head_y = 350  # Coordinates for the snakes head on the Y-grid
 block_size = 50
 snake = [(head_x, head_y), (300, 300)]  # Snake represented as a list of segments (x, y)
 direction = "RIGHT"   # Initial direction
+changed_direction = False
 score = 0
 # speed = 2  # Speed of the snake
 # Create food and position
@@ -43,6 +44,8 @@ while run:
     window.fill((0, 100, 0))
 
     if game_play:
+
+        changed_direction = False
 
         draw_grid(block_size)
         pygame.draw.rect(window, (255, 0, 0), border_top)
@@ -79,8 +82,7 @@ while run:
         # Draw the snake, segment[0], segment[1] are the x and y coordinates of the segment. 
         for segment in snake:
             pygame.draw.rect(window, (0, 255, 0), (segment[0], segment[1], block_size, block_size))
-
-        
+            
         
         # Check for collisions
         snake_head = snake[0]
@@ -177,17 +179,21 @@ while run:
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_SPACE:
                 game_play = True
-            if game_play:  # Control of the direction of Snake
+            if game_play and not changed_direction:  # Control of the direction of Snake
                 if event.key == pygame.K_w or event.key == pygame.K_UP:
+                    changed_direction = True
                     if direction != "DOWN":
                         direction = "UP"
                 if event.key == pygame.K_s or event.key == pygame.K_DOWN:
+                    changed_direction = True
                     if direction != "UP":
                         direction = "DOWN"
                 if event.key == pygame.K_a or event.key == pygame.K_LEFT:
+                    changed_direction = True
                     if direction != "RIGHT":
                         direction = "LEFT"
                 if event.key == pygame.K_d or event.key == pygame.K_RIGHT:
+                    changed_direction = True
                     if direction != "LEFT":
                         direction = "RIGHT"
         if event.type == pygame.QUIT:
