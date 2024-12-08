@@ -84,7 +84,7 @@ while run:
             snake = [(head_x, head_y), (300, 300)]
             direction = "RIGHT"
 
-    elif game_play == False and rules == False: 
+    elif not rules: 
         # add the background to the menu
         background_image = generate_background()
         window.blit(background_image, (0, 0))
@@ -112,10 +112,9 @@ while run:
 
         draw_text("RULES", font, text_color, rules_button.x + 15, rules_button.y + 6)  
 
-    elif game_play == False and rules == True:
+    elif rules:
         rules_image = pygame.image.load("rules_background.png")
         window.blit(rules_image, (0, 0))
-        exit_button = pygame.Rect(145, 146, 50, 38)
 
         mouse_x_pos, mouse_y_pos = pygame.mouse.get_pos()
                     
@@ -125,45 +124,32 @@ while run:
             pygame.draw.rect(window, (250, 250, 250), exit_button)
 
         draw_text("EXIT", font_exit, text_color, exit_button.x + 5, exit_button.y + 7)
-        draw_text("Move the snake with the arrow keys,or with the keys W, A, S and D. ", font_rules, text_color, 150, 300)
-        draw_text("The snake can only move 90 degrees", font_rules, text_color, 150, 320)
-        draw_text("To grow the snake the snakes needs to eat the apples.", font_rules, text_color, 150, 340)
-        draw_text("To eat the apples the snake needs to collide with the apples", font_rules, text_color, 150, 360)
-        draw_text("If the snake eather craches into the sides of the map", font_rules, text_color, 150, 380)
-        draw_text("or craches into it's own body, then it's game over", font_rules, text_color, 150, 400)
-        draw_text("Good Luck!", font_rules, text_color, 150, 420)
+        draw_text("Move the snake with the arrow keys, or with the keys W, A, S and D. ", font_rules, text_color, 157, 300)
+        draw_text("The snake can only move 90 degrees", font_rules, text_color, 245, 320)
+        draw_text("To grow the snake the snake needs to eat the apples.", font_rules, text_color, 200, 340)
+        draw_text("To eat the apples the snake needs to collide with the apples", font_rules, text_color, 180, 360)
+        draw_text("If the snake eather craches into the sides of the map", font_rules, text_color, 200, 380)
+        draw_text("or craches into it's own body, then it's game over.", font_rules, text_color, 215, 400)
+        draw_text("Good Luck!", font_rules, text_color, 330, 420)
 
     for event in pygame.event.get():
         if event.type == pygame.MOUSEBUTTONDOWN:
+            #Have no idea why I need to do this but it works
+            exit_button = pygame.Rect(145, 146, 50, 38)
+
             if start_button.collidepoint(event.pos):
                 game_play = True
                 
-            if rules_button.collidepoint(event.pos):
-                game_play = False
+            elif rules_button.collidepoint(event.pos):
                 rules = True
-                #while rules:
                         
-                for event in pygame.event.get():
-                    if event.type == pygame.MOUSEBUTTONDOWN:
-                        if exit_button.collidepoint(event.pos):
-                            game_play == False
-                            rules = False
-
-                    if event.type == pygame.QUIT:
-                        pygame.quit()
-                        exit()
-
-                #rules_image = pygame.image.load("rules_background.png")
-                #rules_image = generate_rules_background()
-                #window.blit(rules_image, (0, 0))
-                """
-                exit_button_surface = pygame.Surface((248,59))
-                exit_button = pygame.Rect(240, 376, 248, 59)
-                if rules_button.x <= rules_button_x_pos <= rules_button.x + 248 and rules_button.y <= rules_button_y_pos <= rules_button.y + 59:
-                    pygame.draw.rect(window, (180, 180, 180), rules_button)
-                else:
-                    pygame.draw.rect(window, (250, 250, 250), rules_button)
-                    """
+                
+            elif exit_button.collidepoint(event.pos):
+                rules = False
+                            
+            elif event.type == pygame.QUIT:
+                pygame.quit()
+                exit()
         if event.type == pygame.KEYDOWN:
             if game_play:  # Change direction
                 if event.key == pygame.K_w or event.key == pygame.K_UP:
