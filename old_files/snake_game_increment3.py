@@ -99,7 +99,7 @@ while run:
             score = 0
         elif collision_with_body:
             game_play = False
-            draw_text("You can't eat yourself stupid...", ("arialblack", 10), text_color, 250, 150)
+            draw_text("You can't eat yourself stupid...", font, text_color, 250, 150)
             head_x = 350
             head_y = 350
             snake = [(head_x, head_y), (300, 300)]
@@ -201,4 +201,4 @@ while run:
             exit()
 
     pygame.display.update()
-    pygame.time.Clock().tick(8)  # Controls Snake speed
+    pygame.time.Clock().tick(5)  # Controls Snake speed
