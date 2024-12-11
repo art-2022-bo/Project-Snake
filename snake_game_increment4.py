@@ -1,7 +1,8 @@
 import pygame
 from sys import exit
 from pygame import mixer
-from window_and_text import draw_text, draw_grid, generate_fruit, generate_background, window, text_color
+from window_and_text import draw_text, draw_grid, generate_fruit, generate_background, window, text_color, \
+    generate_game_over
 
 pygame.init()
 
@@ -20,8 +21,6 @@ snake = [(head_x, head_y), (300, 300)]  # Snake represented as a list of segment
 direction = "RIGHT"   # Initial direction
 changed_direction = False
 score = 0
-# speed = 2  # Speed of the snake
-# Create food and position
 
 border_top = pygame.Rect(0, -45, 750, 50)
 border_bot = pygame.Rect(0, 645, 750, 50)
@@ -38,14 +37,14 @@ collision_borders = (collision_border_bot, collision_border_top, collision_borde
 fruit_position = generate_fruit(block_size, snake)
 
 pygame.mixer.Channel(0).play(pygame.mixer.Sound("game_music.wav"), (-1)) #why (-1)?
-pygame.mixer.Channel(0).set_volume(0.3)
+pygame.mixer.Channel(0).set_volume(0.2)
 
 rules = False
-
+speed = 5  # Speed in pixels per frame
+dx, dy = 0, 0
 # Game loop
 run = True
 while run:
-
     window.fill((0, 100, 0))
 
     if game_play:
@@ -53,15 +52,14 @@ while run:
         changed_direction = False
 
         draw_grid(block_size)
-        pygame.draw.rect(window, (255, 0, 0), border_top)
-        pygame.draw.rect(window, (255, 0, 0), border_bot)
-        pygame.draw.rect(window, (255, 0, 0), border_left)
-        pygame.draw.rect(window, (255, 0, 0), border_right)
+        pygame.draw.rect(window, (150, 75, 0), border_top)
+        pygame.draw.rect(window, (150, 75, 0), border_bot)
+        pygame.draw.rect(window, (150, 75, 0), border_left)
+        pygame.draw.rect(window, (150, 75, 0), border_right)
         # Draw food here
         #pygame.draw.circle(window, (255, 255, 0), fruit_position, 10)
         window.blit(fruit_position[0], (fruit_position[1] - 7, fruit_position[2])) #adds the apple close to the center of a grid-cell
         
-        # Constant movement of the snake? /Lamia Yes exactly /Leo
         head_x, head_y = snake[0]
         if direction == "UP":
             head_y -= block_size
@@ -86,35 +84,26 @@ while run:
             """
             
             pygame.mixer.Channel(1).play(pygame.mixer.Sound("eating_apple.wav"))
-            pygame.mixer.Channel(1).set_volume(0.7)
+            pygame.mixer.Channel(1).set_volume(0.5)
             #pygame.mixer.Channel(1).play(pygame.mixer.Sound('eating_apple.wav'))
             fruit_position = generate_fruit(block_size, snake)
         else:
             snake.pop()
         draw_text(f"Score: {score}", font, text_color, 10, 10)
 
-        # Draw the snake, segment[0], segment[1] are the x and y coordinates of the segment. 
+        # Draw the snake, segment[0], segment[1] are the x and y coordinates of the segment.
         for segment in snake:
             pygame.draw.rect(window, (0, 255, 0), (segment[0], segment[1], block_size, block_size))
 
-        
         
         # Check for collisions
         snake_head = snake[0]
         collision_with_border = any(border.collidepoint(snake_head) for border in collision_borders)
         collision_with_body = snake_head in snake[1:]
-
-        if collision_with_border:
+        
+        if collision_with_border or collision_with_body:
             game_play = False
-            draw_text("Game Over", font, text_color, 250, 150)
-            head_x = 350
-            head_y = 350
-            snake = [(head_x, head_y), (300, 300)]
-            direction = "RIGHT"
-            score = 0
-        elif collision_with_body:
-            game_play = False
-            draw_text("You can't eat yourself stupid...", (font), text_color, 250, 150)
+            generate_game_over()
             head_x = 350
             head_y = 350
             snake = [(head_x, head_y), (300, 300)]
@@ -162,13 +151,13 @@ while run:
             pygame.draw.rect(window, (250, 250, 250), exit_button)
 
         draw_text("EXIT", font_exit, text_color, exit_button.x + 5, exit_button.y + 7)
-        draw_text("Move the snake with the arrow keys, or with the keys W, A, S and D. ", font_rules, text_color, 157, 300)
-        draw_text("The snake can only move 90 degrees", font_rules, text_color, 245, 320)
-        draw_text("To grow the snake the snake needs to eat the apples.", font_rules, text_color, 200, 340)
-        draw_text("To eat the apples the snake needs to collide with the apples", font_rules, text_color, 180, 360)
-        draw_text("If the snake eather craches into the sides of the map", font_rules, text_color, 200, 380)
-        draw_text("or craches into it's own body, then it's game over.", font_rules, text_color, 215, 400)
-        draw_text("Good Luck!", font_rules, text_color, 330, 420)
+        draw_text("Move the snake with the arrow keys, or with the keys W, A, S and D. ", font_rules, text_color, 157, 270)
+        draw_text("The snake can only move 90 degrees", font_rules, text_color, 245, 290)
+        draw_text("To grow the snake the snake needs to eat the apples.", font_rules, text_color, 200, 310)
+        draw_text("To eat the apples the snake needs to collide with the apples", font_rules, text_color, 180, 330)
+        draw_text("If the snake eather craches into the sides of the map", font_rules, text_color, 200, 350)
+        draw_text("or craches into it's own body, then it's game over.", font_rules, text_color, 215, 370)
+        draw_text("Good Luck!", font_rules, text_color, 330, 390)
 
 
     for event in pygame.event.get():
@@ -179,7 +168,6 @@ while run:
                 
             elif rules_button.collidepoint(event.pos):
                 rules = True
-                        
                 
             elif exit_button.collidepoint(event.pos):
                 rules = False
@@ -188,7 +176,6 @@ while run:
                 pygame.quit()
                 exit()
               
-
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_SPACE:
                 game_play = True
@@ -214,4 +201,4 @@ while run:
             exit()
 
     pygame.display.update()
-    pygame.time.Clock().tick(5)  # Controls Snake speed
+    pygame.time.Clock().tick(7)  # Controls Snake speed

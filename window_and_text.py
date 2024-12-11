@@ -11,8 +11,7 @@ window_height = 650
 window = pygame.display.set_mode((window_width, window_height))
 pygame.display.set_caption("Ultimate Snake Game")
 
-# Text settings
-font = pygame.font.SysFont("arialblack", 40)
+
 text_color = (0, 0, 0)
 
 def draw_text(text, font, text_color, pixel_x, pixel_y):
@@ -40,3 +39,12 @@ def generate_fruit(block_size, snake):
 def generate_background():
     background_image = pygame.image.load("background.png")
     return background_image
+
+def generate_game_over():
+    image = pygame.image.load("game_over_temp.png")
+    window.blit(image, (55, 30))
+    font = pygame.font.SysFont("arialblack", 50)
+    draw_text("", font, text_color, 250, 290)
+    pygame.display.update()
+    pygame.time.delay(150)
+    
