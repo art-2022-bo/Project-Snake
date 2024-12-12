@@ -28,7 +28,7 @@ dx, dy = 0, 0
 run = True
 while run:
     #window.fill((0, 100, 0))
-    game_background = pygame.image.load("game_background.png")
+    game_background = pygame.image.load("resources/game_background.png")
     window.blit(game_background, (0, 0))
 
     if game_play:
@@ -59,11 +59,6 @@ while run:
         # Check if snake eats food
         if abs(head_x - fruit_position[1]) < 30 and abs(head_y - fruit_position[2]) < 30:
             score += 1
-            """
-            mixer.music.load("eating_apple.wav")
-            mixer.music.set_volume(0.7)
-            mixer.music.play()
-            """
             
             pygame.mixer.Channel(1).play(pygame.mixer.Sound("resources/eating_apple.wav"))
             pygame.mixer.Channel(1).set_volume(0.5)
@@ -73,9 +68,36 @@ while run:
             snake.pop()
         draw_text(f"Score: {score}", font, text_color, 10, 10)
 
+        #draw the head that rotates.
+        head_image = pygame.image.load("snake_head.png")
+        if direction == "UP":
+            window.blit(head_image, (snake[0][0], snake[0][1]))
+        if direction == "LEFT":
+            head_left = pygame.transform.rotate(head_image, 90)
+            window.blit(head_left, (snake[0][0], snake[0][1]))
+        if direction == "DOWN":
+            head_down = pygame.transform.rotate(head_image, 180)
+            window.blit(head_down, (snake[0][0], snake[0][1]))
+        if direction == "RIGHT":
+            head_right = pygame.transform.rotate(head_image, 270)
+            window.blit(head_right, (snake[0][0], snake[0][1]))
+
         # Draw the snake, segment[0], segment[1] are the x and y coordinates of the segment.
-        for segment in snake:
-            pygame.draw.rect(window, (0, 255, 0), (segment[0], segment[1], block_size, block_size))
+        for segment in snake[1:]:
+            #pygame.draw.rect(window, (255, 0, 0), (segment[0], segment[1], block_size, block_size))
+            body_image = pygame.image.load("snake_body.png")
+            #window.blit(body_image, (segment[0], segment[1], block_size, block_size))
+            if direction == "UP":
+                window.blit(body_image, (segment[0], segment[1], block_size, block_size))
+            if direction == "LEFT":
+                body_left = pygame.transform.rotate(body_image, 90)
+                window.blit(body_left, (segment[0], segment[1], block_size, block_size))
+            if direction == "DOWN":
+                body_down = pygame.transform.rotate(body_image, 180)
+                window.blit(body_down, (segment[0], segment[1], block_size, block_size))
+            if direction == "RIGHT":
+                body_right = pygame.transform.rotate(body_image, 270)
+                window.blit(body_right, (segment[0], segment[1], block_size, block_size))
 
         
         # Check for collisions
