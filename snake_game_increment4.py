@@ -27,7 +27,9 @@ dx, dy = 0, 0
 # Game loop
 run = True
 while run:
-    window.fill((0, 100, 0))
+    #window.fill((0, 100, 0))
+    game_background = pygame.image.load("game_background.png")
+    window.blit(game_background, (0, 0))
 
     if game_play:
 
