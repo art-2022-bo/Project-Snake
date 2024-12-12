@@ -19,7 +19,7 @@ score = 0
 fruit_position = generate_fruit(block_size, snake)
 
 pygame.mixer.Channel(0).play(pygame.mixer.Sound("resources/game_music.wav"), (-1)) #why (-1)?
-pygame.mixer.Channel(0).set_volume(0.2)
+pygame.mixer.Channel(0).set_volume(0.0)
 
 rules = False
 speed = 5  # Speed in pixels per frame
@@ -39,7 +39,6 @@ while run:
         draw_grid(block_size)
         draw_borders()
         # Draw food here
-        #pygame.draw.circle(window, (255, 255, 0), fruit_position, 10)#
         window.blit(fruit_position[0], (fruit_position[1] - 7, fruit_position[2])) # Adds the apple close to the center of a grid-cell
         
         # Moves the snake
@@ -90,7 +89,7 @@ while run:
             window.blit(body_image, (segment[0], segment[1], block_size, block_size))
             
             """
-            #pygame.draw.rect(window, (255, 0, 0), (segment[0], segment[1], block_size, block_size))#
+            #pygame.draw.rect(window, (255, 0, 0), (segment[0], segment[1], block_size, block_size))
             body_image = pygame.image.load("snake_body.png")
             #window.blit(body_image, (segment[0], segment[1], block_size, block_size))#
             if direction == "UP":
