@@ -1,16 +1,10 @@
 import pygame
 from sys import exit
 from pygame import mixer
-from window_and_text import draw_text, draw_grid, generate_fruit, generate_background, window, text_color, \
-    generate_game_over
+from window_and_text import *
+from constants import *
 
 pygame.init()
-
-# Initialize font after pygame.init()
-font = pygame.font.SysFont("arialblack", 40)
-font_menu = pygame.font.SysFont("arialblack", 30)
-font_exit = pygame.font.SysFont("arialblack", 15)
-font_rules = pygame.font.SysFont("arialblack", 12)
 
 # Game variables
 game_play = False
@@ -22,21 +16,9 @@ direction = "RIGHT"   # Initial direction
 changed_direction = False
 score = 0
 
-border_top = pygame.Rect(0, -45, 750, 50)
-border_bot = pygame.Rect(0, 645, 750, 50)
-border_left = pygame.Rect(-45, 0, 50, 650)
-border_right = pygame.Rect(745, 0, 50, 650)
-
-collision_border_top = pygame.Rect(0, -50, 750, 50)
-collision_border_bot = pygame.Rect(0, 650, 750, 50)
-collision_border_left = pygame.Rect(-50, 0, 50, 650)
-collision_border_right = pygame.Rect(750, 0, 50, 650)
-
-collision_borders = (collision_border_bot, collision_border_top, collision_border_right, collision_border_left)
-
 fruit_position = generate_fruit(block_size, snake)
 
-pygame.mixer.Channel(0).play(pygame.mixer.Sound("game_music.wav"), (-1)) #why (-1)?
+pygame.mixer.Channel(0).play(pygame.mixer.Sound("resources/game_music.wav"), (-1)) #why (-1)?
 pygame.mixer.Channel(0).set_volume(0.2)
 
 rules = False
@@ -52,14 +34,12 @@ while run:
         changed_direction = False
 
         draw_grid(block_size)
-        pygame.draw.rect(window, (150, 75, 0), border_top)
-        pygame.draw.rect(window, (150, 75, 0), border_bot)
-        pygame.draw.rect(window, (150, 75, 0), border_left)
-        pygame.draw.rect(window, (150, 75, 0), border_right)
+        draw_borders()
         # Draw food here
         #pygame.draw.circle(window, (255, 255, 0), fruit_position, 10)
         window.blit(fruit_position[0], (fruit_position[1] - 7, fruit_position[2])) #adds the apple close to the center of a grid-cell
         
+        # Moves the snake
         head_x, head_y = snake[0]
         if direction == "UP":
             head_y -= block_size
@@ -83,7 +63,7 @@ while run:
             mixer.music.play()
             """
             
-            pygame.mixer.Channel(1).play(pygame.mixer.Sound("eating_apple.wav"))
+            pygame.mixer.Channel(1).play(pygame.mixer.Sound("resources/eating_apple.wav"))
             pygame.mixer.Channel(1).set_volume(0.5)
             #pygame.mixer.Channel(1).play(pygame.mixer.Sound('eating_apple.wav'))
             fruit_position = generate_fruit(block_size, snake)
@@ -139,7 +119,7 @@ while run:
         draw_text("RULES", font_menu, text_color, rules_button.x + 65, rules_button.y + 6)  
 
     elif rules:
-        rules_image = pygame.image.load("rules_background.png")
+        rules_image = pygame.image.load("resources/rules_background.png")
         window.blit(rules_image, (0, 0))
         exit_button = pygame.Rect(145, 146, 50, 38)
 

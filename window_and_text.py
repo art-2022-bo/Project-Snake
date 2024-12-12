@@ -7,6 +7,22 @@ pygame.init()
 window_width = 750
 window_height = 650
 
+border_top = pygame.Rect(0, -45, 750, 50)
+border_bot = pygame.Rect(0, 645, 750, 50)
+border_left = pygame.Rect(-45, 0, 50, 650)
+border_right = pygame.Rect(745, 0, 50, 650)
+
+collision_border_top = pygame.Rect(0, -50, 750, 50)
+collision_border_bot = pygame.Rect(0, 650, 750, 50)
+collision_border_left = pygame.Rect(-50, 0, 50, 650)
+collision_border_right = pygame.Rect(750, 0, 50, 650)
+collision_borders = (collision_border_bot, collision_border_top, collision_border_right, collision_border_left)
+
+font = pygame.font.SysFont("arialblack", 40)
+font_menu = pygame.font.SysFont("arialblack", 30)
+font_exit = pygame.font.SysFont("arialblack", 15)
+font_rules = pygame.font.SysFont("arialblack", 12)
+
 # Initialize window
 window = pygame.display.set_mode((window_width, window_height))
 pygame.display.set_caption("Ultimate Snake Game")
@@ -25,7 +41,7 @@ def draw_grid(block_size):
             pygame.draw.rect(window, "#FFFFFF", rect, 1)
 
 def generate_fruit(block_size, snake):
-    apple_image = pygame.image.load("resources/apple.png")   # Does this image have to be loaded each time the function is called?
+    apple_image = pygame.image.load("resources/apple.png")   # Does this image have to be loaded each time the function is called? Good question, probably not //Leo
     
     fruit_x = int(random.randint(0, window_width )/block_size) * block_size
     fruit_y = int(random.randint(0, window_height)/block_size) * block_size
@@ -37,14 +53,20 @@ def generate_fruit(block_size, snake):
     return (apple_image, fruit_x, fruit_y)
 
 def generate_background():
-    background_image = pygame.image.load("background.png")
+    background_image = pygame.image.load("resources/background.png")
     return background_image
 
 def generate_game_over():
-    image = pygame.image.load("game_over_temp.png")
+    image = pygame.image.load("resources/game_over_temp.png")
     window.blit(image, (55, 30))
     font = pygame.font.SysFont("arialblack", 50)
     draw_text("", font, text_color, 250, 290)
     pygame.display.update()
     pygame.time.delay(150)
     
+def draw_borders():
+    pygame.draw.rect(window, (150, 75, 0), border_top)
+    pygame.draw.rect(window, (150, 75, 0), border_bot)
+    pygame.draw.rect(window, (150, 75, 0), border_left)
+    pygame.draw.rect(window, (150, 75, 0), border_right)
+
