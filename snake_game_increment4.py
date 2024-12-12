@@ -70,7 +70,8 @@ while run:
         draw_text(f"Score: {score}", font, text_color, 10, 10)
 
         # Draw the head that rotates.
-        head_image = pygame.image.load("snake_head.png")
+        
+        head_image = pygame.image.load("resources/snake_head_simple.png")
         if direction == "UP":
             window.blit(head_image, (snake[0][0], snake[0][1]))
         if direction == "LEFT":
@@ -85,6 +86,10 @@ while run:
 
         # Draw the snake, segment[0], segment[1] are the x and y coordinates of the segment.
         for segment in snake[1:]:
+            body_image = pygame.image.load("resources/snake_body_simple.png")
+            window.blit(body_image, (segment[0], segment[1], block_size, block_size))
+            
+            """
             #pygame.draw.rect(window, (255, 0, 0), (segment[0], segment[1], block_size, block_size))#
             body_image = pygame.image.load("snake_body.png")
             #window.blit(body_image, (segment[0], segment[1], block_size, block_size))#
@@ -99,6 +104,7 @@ while run:
             if direction == "RIGHT":
                 body_right = pygame.transform.rotate(body_image, 270)
                 window.blit(body_right, (segment[0], segment[1], block_size, block_size))
+                """
 
         
         # Check for collisions
