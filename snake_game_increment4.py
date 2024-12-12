@@ -24,6 +24,7 @@ pygame.mixer.Channel(0).set_volume(0.2)
 rules = False
 speed = 5  # Speed in pixels per frame
 dx, dy = 0, 0
+
 # Game loop
 run = True
 while run:
@@ -38,8 +39,8 @@ while run:
         draw_grid(block_size)
         draw_borders()
         # Draw food here
-        #pygame.draw.circle(window, (255, 255, 0), fruit_position, 10)
-        window.blit(fruit_position[0], (fruit_position[1] - 7, fruit_position[2])) #adds the apple close to the center of a grid-cell
+        #pygame.draw.circle(window, (255, 255, 0), fruit_position, 10)#
+        window.blit(fruit_position[0], (fruit_position[1] - 7, fruit_position[2])) # Adds the apple close to the center of a grid-cell
         
         # Moves the snake
         head_x, head_y = snake[0]
@@ -62,13 +63,13 @@ while run:
             
             pygame.mixer.Channel(1).play(pygame.mixer.Sound("resources/eating_apple.wav"))
             pygame.mixer.Channel(1).set_volume(0.5)
-            #pygame.mixer.Channel(1).play(pygame.mixer.Sound('eating_apple.wav'))
+            #pygame.mixer.Channel(1).play(pygame.mixer.Sound('eating_apple.wav'))#
             fruit_position = generate_fruit(block_size, snake)
         else:
             snake.pop()
         draw_text(f"Score: {score}", font, text_color, 10, 10)
 
-        #draw the head that rotates.
+        # Draw the head that rotates.
         head_image = pygame.image.load("snake_head.png")
         if direction == "UP":
             window.blit(head_image, (snake[0][0], snake[0][1]))
@@ -84,9 +85,9 @@ while run:
 
         # Draw the snake, segment[0], segment[1] are the x and y coordinates of the segment.
         for segment in snake[1:]:
-            #pygame.draw.rect(window, (255, 0, 0), (segment[0], segment[1], block_size, block_size))
+            #pygame.draw.rect(window, (255, 0, 0), (segment[0], segment[1], block_size, block_size))#
             body_image = pygame.image.load("snake_body.png")
-            #window.blit(body_image, (segment[0], segment[1], block_size, block_size))
+            #window.blit(body_image, (segment[0], segment[1], block_size, block_size))#
             if direction == "UP":
                 window.blit(body_image, (segment[0], segment[1], block_size, block_size))
             if direction == "LEFT":
@@ -115,14 +116,14 @@ while run:
             score = 0
 
     elif not rules: 
-        # add the background to the menu
+        # Add the background to the menu
         background_image = generate_background()
         window.blit(background_image, (0, 0))
 
-        #getting the position of the mouse
+        # Getting the position of the mouse
         mouse_x_pos, mouse_y_pos = pygame.mouse.get_pos()
 
-        #making start button
+        # Making start button
         start_button = pygame.Rect(240, 376, 248, 59)
 
         if start_button.x <= mouse_x_pos <= start_button.x + 248 and start_button.y <= mouse_y_pos <= start_button.y + 59:
