@@ -19,7 +19,7 @@ SCORE = 0
 fruit_position = generate_fruit(block_size, snake)
 
 pygame.mixer.Channel(0).play(pygame.mixer.Sound("resources/game_music.wav"), (-1)) 
-pygame.mixer.Channel(0).set_volume(0.5)
+pygame.mixer.Channel(0).set_volume(0.03)
 
 rules = False
 SNAKE_SPEED = 5  # Speed in pixels per frame
