@@ -1,16 +1,20 @@
 import pygame
 import random
 
+#from snake_game_increment4 import block_size
+
 pygame.init()
+
+
 
 # Window settings
 window_width = 750
 window_height = 650
 
-border_top = pygame.Rect(0, -45, 750, 50)
-border_bot = pygame.Rect(0, 645, 750, 50)
-border_left = pygame.Rect(-45, 0, 50, 650)
-border_right = pygame.Rect(745, 0, 50, 650)
+#border_top = pygame.Rect(0, -45, 750, 50)
+#border_bot = pygame.Rect(0, 645, 750, 30)
+#border_left = pygame.Rect(-45, 0, 50, 650)
+#border_right = pygame.Rect(745, 0, 50, 650)
 
 collision_border_top = pygame.Rect(0, -50, 750, 50)
 collision_border_bot = pygame.Rect(0, 650, 750, 50)
@@ -24,6 +28,8 @@ font_exit = pygame.font.SysFont("arialblack", 15)
 font_rules = pygame.font.SysFont("arialblack", 12)
 
 exit_button = pygame.Rect(145, 146, 50, 38)
+
+block_size = 50
 
 # Initialize window
 window = pygame.display.set_mode((window_width, window_height))
@@ -58,19 +64,23 @@ def generate_background():
     background_image = pygame.image.load("resources/background.png")
     return background_image
 
-def generate_game_over():
-    image = pygame.image.load("resources/game_over_temp.png")
-    window.blit(image, (55, 30))
-    font = pygame.font.SysFont("arialblack", 50)
-    draw_text("", font, text_color, 250, 290)
+def generate_game_over(score):
+    image = pygame.image.load("resources/game_background.png")
+    window.blit(image, (0, 0))
+    draw_grid(block_size)
+    #draw_borders()
+    font_game_over = pygame.font.SysFont("arialblack", 40)
+    font_score = pygame.font.SysFont("arialblack", 20)
+    draw_text("GAME OVER", font_game_over, text_color, 240, 295)
+    draw_text(f"Highscore: {score}", font_score, text_color, 300, 350)
     pygame.display.update()
-    pygame.time.delay(150)
+    pygame.time.delay(2200)
     
-def draw_borders():
-    pygame.draw.rect(window, (150, 75, 0), border_top)
-    pygame.draw.rect(window, (150, 75, 0), border_bot)
-    pygame.draw.rect(window, (150, 75, 0), border_left)
-    pygame.draw.rect(window, (150, 75, 0), border_right)
+#def draw_borders():
+#    pygame.draw.rect(window, (150, 75, 0), border_top)
+#    pygame.draw.rect(window, (150, 75, 0), border_bot)
+#    pygame.draw.rect(window, (150, 75, 0), border_left)
+#    pygame.draw.rect(window, (150, 75, 0), border_right)
 
 def draw_menu():
     draw_text("EXIT", font_exit, text_color, exit_button.x + 5, exit_button.y + 7)
