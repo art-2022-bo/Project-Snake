@@ -18,7 +18,7 @@ SCORE = 0
 
 fruit_position = generate_fruit(block_size, snake)
 
-pygame.mixer.Channel(0).play(pygame.mixer.Sound("resources/game_music.wav"), (-1)) #why (-1)?
+pygame.mixer.Channel(0).play(pygame.mixer.Sound("resources/game_music.wav"), (-1)) 
 pygame.mixer.Channel(0).set_volume(0.5)
 
 rules = False
@@ -27,7 +27,7 @@ SNAKE_SPEED = 5  # Speed in pixels per frame
 # Game loop
 run = True
 while run:
-    #window.fill((0, 100, 0))
+
     game_background = pygame.image.load("resources/game_background.png")
     window.blit(game_background, (0, 0))
 
@@ -37,6 +37,7 @@ while run:
 
         draw_grid(block_size)
         #draw_borders()
+        
         # Draw food here
         window.blit(fruit_position[0], (fruit_position[1] - 7, fruit_position[2])) # Adds the apple close to the center of a grid-cell
         
@@ -61,14 +62,13 @@ while run:
             
             pygame.mixer.Channel(1).play(pygame.mixer.Sound("resources/eating_apple.wav"))
             pygame.mixer.Channel(1).set_volume(0.5)
-            #pygame.mixer.Channel(1).play(pygame.mixer.Sound('eating_apple.wav'))#
+
             fruit_position = generate_fruit(block_size, snake)
         else:
             snake.pop()
         draw_text(f"Score: {SCORE}", font, text_color, 10, 10)
 
         # Draw the head that rotates.
-        
         head_image = pygame.image.load("resources/snake_head_simple.png")
         if direction == "UP":
             window.blit(head_image, (snake[0][0], snake[0][1]))
@@ -82,28 +82,10 @@ while run:
             head_right = pygame.transform.rotate(head_image, 270)
             window.blit(head_right, (snake[0][0], snake[0][1]))
 
-        # Draw the snake, segment[0], segment[1] are the x and y coordinates of the segment.
+        # Draw the body of the snake, segment[0], segment[1] are the x and y coordinates of the segment.
         for segment in snake[1:]:
             body_image = pygame.image.load("resources/snake_body_simple.png")
             window.blit(body_image, (segment[0], segment[1], block_size, block_size))
-            
-            """
-            #pygame.draw.rect(window, (255, 0, 0), (segment[0], segment[1], block_size, block_size))
-            body_image = pygame.image.load("resources/snake_body.png")
-            #window.blit(body_image, (segment[0], segment[1], block_size, block_size))#
-            if direction == "UP":
-                window.blit(body_image, (segment[0], segment[1], block_size, block_size))
-            if direction == "LEFT":
-                body_left = pygame.transform.rotate(body_image, 90)
-                window.blit(body_left, (segment[0], segment[1], block_size, block_size))
-            if direction == "DOWN":
-                body_down = pygame.transform.rotate(body_image, 180)
-                window.blit(body_down, (segment[0], segment[1], block_size, block_size))
-            if direction == "RIGHT":
-                body_right = pygame.transform.rotate(body_image, 270)
-                window.blit(body_right, (segment[0], segment[1], block_size, block_size))
-                """
-
         
         # Check for collisions
         snake_head = snake[0]
@@ -160,7 +142,6 @@ while run:
             pygame.draw.rect(window, (250, 250, 250), exit_button)
 
         draw_menu()
-
 
     for event in pygame.event.get():
         if event.type == pygame.MOUSEBUTTONDOWN:
