@@ -93,6 +93,8 @@ while run:
         collision_with_body = snake_head in snake[1:]
         
         if collision_with_border or collision_with_body:
+            pygame.mixer.Channel(2).play(pygame.mixer.Sound("resources/collision_sound.mp3"))
+            pygame.mixer.Channel(2).set_volume(0.05)
             game_play = False
             generate_game_over(SCORE)
             head_x = 350
