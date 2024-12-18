@@ -34,9 +34,9 @@ white_snake = False
 head_white = pygame.image.load("resources/white_head.png")
 body_white = pygame.image.load("resources/white_body.png")
 
-image_snake_1 = pygame.image.load("resources/funny1.jpg")
-image_snake_2 = pygame.image.load("resources/funny2.jpg")
-image_snake_3 = pygame.image.load("resources/funny3.jpg")
+image_snake_1 = pygame.transform.scale(pygame.image.load("resources/yellow_snake_image.png"), (200, 160))
+image_snake_2 = pygame.transform.scale(pygame.image.load("resources/red_snake_image.png"), (170, 180))
+image_snake_3 = pygame.transform.scale(pygame.image.load("resources/white_snake_image.png"), (200, 160))
 
 game_background = pygame.image.load("resources/game_background.png")
 
@@ -92,7 +92,7 @@ while run:
             snake_head = head_yellow
             snake_body = body_yellow
 
-        elif pink_snake:
+        elif red_snake:
             snake_head = head_red
             snake_body = body_red
 
@@ -135,7 +135,7 @@ while run:
             SCORE = 0
             white_snake = False
             yellow_snake = False
-            pink_snake = False
+            red_snake = False
 
     elif not rules: 
         # Add the background to the menu
@@ -182,27 +182,33 @@ while run:
     if snake_design:
         window.blit(game_background, (0, 0))
 
-        snake_1 = pygame.Rect(200, 200, 100, 200) #the position of the first image
-        if snake_1.x <= mouse_x_pos <= snake_1.x + 100 and snake_1.y <= mouse_y_pos <= snake_1.y + 200:
+        snake_1 = pygame.Rect(150, 100, 200, 200) #the position of the first image
+        if snake_1.x <= mouse_x_pos <= snake_1.x + 200 and snake_1.y <= mouse_y_pos <= snake_1.y + 200:
             pygame.draw.rect(window, (0, 255, 0), snake_1)
         else:
             pygame.draw.rect(window, (250, 250, 250), snake_1)
+        
+        pygame.draw.rect(window, (255, 255, 255), pygame.Rect(160, 110, 180, 180))
 
-        snake_2 = pygame.Rect(325, 200, 100, 200) #the position of the second image
-        if snake_2.x <= mouse_x_pos <= snake_2.x + 100 and snake_2.y <= mouse_y_pos <= snake_2.y + 200:
+        snake_2 = pygame.Rect(400, 100, 200, 200) #the position of the second image
+        if snake_2.x <= mouse_x_pos <= snake_2.x + 200 and snake_2.y <= mouse_y_pos <= snake_2.y + 200:
             pygame.draw.rect(window, (0, 255, 0), snake_2)
         else:
             pygame.draw.rect(window, (250, 250, 250), snake_2)
+        
+        pygame.draw.rect(window, (255, 255, 255), pygame.Rect(410, 110, 180, 180))
 
-        snake_3 = pygame.Rect(450, 200, 100, 200) #the position of the third image
-        if snake_3.x <= mouse_x_pos <= snake_3.x + 100 and snake_3.y <= mouse_y_pos <= snake_3.y + 200:
+        snake_3 = pygame.Rect(275, 350, 200, 200) #the position of the third image
+        if snake_3.x <= mouse_x_pos <= snake_3.x + 200 and snake_3.y <= mouse_y_pos <= snake_3.y + 200:
             pygame.draw.rect(window, (0, 255, 0), snake_3)
         else:
             pygame.draw.rect(window, (250, 250, 250), snake_3)
+        
+        pygame.draw.rect(window, (255, 255, 255), pygame.Rect(285, 360, 180, 180))
 
-        window.blit(image_snake_1, (210, 210))
-        window.blit(image_snake_2, (335, 210))
-        window.blit(image_snake_3, (460, 210))
+        window.blit(image_snake_1, (145, 115))
+        window.blit(image_snake_2, (415, 100))
+        window.blit(image_snake_3, (270, 365))
 
         #checks if one of the squares is clicked on and what snakedesign that schould be implemented
         for event in pygame.event.get():
@@ -214,7 +220,7 @@ while run:
 
                 elif snake_2.collidepoint(event.pos):
                     snake_design = False
-                    pink_snake = True
+                    red_snake = True
                     game_play = True
 
                 elif snake_3.collidepoint(event.pos):
