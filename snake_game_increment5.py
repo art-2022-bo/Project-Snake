@@ -22,6 +22,7 @@ pygame.mixer.Channel(0).play(pygame.mixer.Sound("resources/game_music.wav"), (-1
 pygame.mixer.Channel(0).set_volume(0.03) # Number changes the volume of the music.
 
 rules = False
+
 snake_design = False
 yellow_snake = False
 head_yellow = pygame.image.load("resources/yellow_head.png")
@@ -33,17 +34,21 @@ white_snake = False
 head_white = pygame.image.load("resources/white_head2.png")
 body_white = pygame.image.load("resources/white_body2.png")
 
+image_snake_1 = pygame.image.load("resources/funny1.jpg")
+image_snake_2 = pygame.image.load("resources/funny2.jpg")
+image_snake_3 = pygame.image.load("resources/funny3.jpg")
+
+game_background = pygame.image.load("resources/game_background.png")
+
+rules_image = pygame.image.load("resources/rules_background.png")
+
 SNAKE_SPEED = 5  # Speed in pixels per frame
 
 # Game loop
 run = True
 while run:
 
-    #game_background = pygame.image.load("resources/game_background.png")
-    #window.blit(game_background, (0, 0))
-
     if game_play:
-        game_background = pygame.image.load("resources/game_background.png")
         window.blit(game_background, (0, 0))
 
         changed_direction = False
@@ -97,7 +102,6 @@ while run:
             
 
         # Draw the head that rotates.
-        #head_image = pygame.image.load("resources/yellow_head.png")
         if direction == "UP":
             window.blit(snake_head, (snake[0][0], snake[0][1]))
         if direction == "LEFT":
@@ -112,7 +116,6 @@ while run:
 
         # Draw the body of the snake, segment[0], segment[1] are the x and y coordinates of the segment.
         for segment in snake[1:]:
-            #body_image = pygame.image.load("resources/yellow_body.png")
             window.blit(snake_body, (segment[0], segment[1], block_size, block_size))
         
         # Check for collisions
@@ -163,7 +166,6 @@ while run:
         draw_text("RULES", font_menu, text_color, rules_button.x + 65, rules_button.y + 6)  
 
     elif rules:
-        rules_image = pygame.image.load("resources/rules_background.png")
         window.blit(rules_image, (0, 0))
         exit_button = pygame.Rect(145, 146, 50, 38)
 
@@ -178,17 +180,29 @@ while run:
     
     # add the option to choose snake character before starting the game
     if snake_design:
-        game_background = pygame.image.load("resources/game_background.png")
         window.blit(game_background, (0, 0))
 
-        snake_1 = pygame.Rect(145, 146, 50, 38) #the position of the first image
-        pygame.draw.rect(window, (180, 180, 180), snake_1)
+        snake_1 = pygame.Rect(200, 200, 100, 200) #the position of the first image
+        if snake_1.x <= mouse_x_pos <= snake_1.x + 100 and snake_1.y <= mouse_y_pos <= snake_1.y + 200:
+            pygame.draw.rect(window, (0, 255, 0), snake_1)
+        else:
+            pygame.draw.rect(window, (250, 250, 250), snake_1)
 
-        snake_2 = pygame.Rect(200, 146, 50, 38) #the position of the second image
-        pygame.draw.rect(window, (180, 180, 180), snake_2)
+        snake_2 = pygame.Rect(325, 200, 100, 200) #the position of the second image
+        if snake_2.x <= mouse_x_pos <= snake_2.x + 100 and snake_2.y <= mouse_y_pos <= snake_2.y + 200:
+            pygame.draw.rect(window, (0, 255, 0), snake_2)
+        else:
+            pygame.draw.rect(window, (250, 250, 250), snake_2)
 
-        snake_3 = pygame.Rect(255, 146, 50, 38) #the position of the third image
-        pygame.draw.rect(window, (180, 180, 180), snake_3)
+        snake_3 = pygame.Rect(450, 200, 100, 200) #the position of the third image
+        if snake_3.x <= mouse_x_pos <= snake_3.x + 100 and snake_3.y <= mouse_y_pos <= snake_3.y + 200:
+            pygame.draw.rect(window, (0, 255, 0), snake_3)
+        else:
+            pygame.draw.rect(window, (250, 250, 250), snake_3)
+
+        window.blit(image_snake_1, (210, 210))
+        window.blit(image_snake_2, (335, 210))
+        window.blit(image_snake_3, (460, 210))
 
         #checks if one of the squares is clicked on and what snakedesign that schould be implemented
         for event in pygame.event.get():
@@ -207,8 +221,6 @@ while run:
                     snake_design = False
                     white_snake = True
                     game_play = True
-                
-                
                 
             elif event.type == pygame.QUIT:
                 pygame.quit()
