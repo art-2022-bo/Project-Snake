@@ -22,16 +22,29 @@ pygame.mixer.Channel(0).play(pygame.mixer.Sound("resources/game_music.wav"), (-1
 pygame.mixer.Channel(0).set_volume(0.03) # Number changes the volume of the music.
 
 rules = False
+snake_design = False
+yellow_snake = False
+head_yellow = pygame.image.load("resources/yellow_head.png")
+body_yellow = pygame.image.load("resources/yellow_body.png")
+pink_snake = False
+head_pink = pygame.image.load("resources/pink_head.png")
+body_pink = pygame.image.load("resources/pink_body.png")
+white_snake = False
+head_white = pygame.image.load("resources/white_head2.png")
+body_white = pygame.image.load("resources/white_body2.png")
+
 SNAKE_SPEED = 5  # Speed in pixels per frame
 
 # Game loop
 run = True
 while run:
 
-    game_background = pygame.image.load("resources/game_background.png")
-    window.blit(game_background, (0, 0))
+    #game_background = pygame.image.load("resources/game_background.png")
+    #window.blit(game_background, (0, 0))
 
     if game_play:
+        game_background = pygame.image.load("resources/game_background.png")
+        window.blit(game_background, (0, 0))
 
         changed_direction = False
 
@@ -68,24 +81,39 @@ while run:
             snake.pop()
         draw_text(f"Score: {SCORE}", font, text_color, 10, 10)
 
+        #Check what snake
+        
+        if yellow_snake:
+            snake_head = head_yellow
+            snake_body = body_yellow
+
+        elif pink_snake:
+            snake_head = head_pink
+            snake_body = body_pink
+
+        elif white_snake:
+            snake_head = head_white
+            snake_body = body_white
+            
+
         # Draw the head that rotates.
-        head_image = pygame.image.load("resources/yellow_head.png")
+        #head_image = pygame.image.load("resources/yellow_head.png")
         if direction == "UP":
-            window.blit(head_image, (snake[0][0], snake[0][1]))
+            window.blit(snake_head, (snake[0][0], snake[0][1]))
         if direction == "LEFT":
-            head_left = pygame.transform.rotate(head_image, 90)
+            head_left = pygame.transform.rotate(snake_head, 90)
             window.blit(head_left, (snake[0][0], snake[0][1]))
         if direction == "DOWN":
-            head_down = pygame.transform.rotate(head_image, 180)
+            head_down = pygame.transform.rotate(snake_head, 180)
             window.blit(head_down, (snake[0][0], snake[0][1]))
         if direction == "RIGHT":
-            head_right = pygame.transform.rotate(head_image, 270)
+            head_right = pygame.transform.rotate(snake_head, 270)
             window.blit(head_right, (snake[0][0], snake[0][1]))
 
         # Draw the body of the snake, segment[0], segment[1] are the x and y coordinates of the segment.
         for segment in snake[1:]:
-            body_image = pygame.image.load("resources/yellow_body.png")
-            window.blit(body_image, (segment[0], segment[1], block_size, block_size))
+            #body_image = pygame.image.load("resources/yellow_body.png")
+            window.blit(snake_body, (segment[0], segment[1], block_size, block_size))
         
         # Check for collisions
         snake_head = snake[0]
@@ -102,6 +130,9 @@ while run:
             snake = [(head_x, head_y), (300, 300)]
             direction = "RIGHT"
             SCORE = 0
+            white_snake = False
+            yellow_snake = False
+            pink_snake = False
 
     elif not rules: 
         # Add the background to the menu
@@ -144,12 +175,50 @@ while run:
             pygame.draw.rect(window, (250, 250, 250), exit_button)
 
         draw_menu()
+    
+    # add the option to choose snake character before starting the game
+    if snake_design:
+        game_background = pygame.image.load("resources/game_background.png")
+        window.blit(game_background, (0, 0))
+
+        snake_1 = pygame.Rect(145, 146, 50, 38) #the position of the first image
+        pygame.draw.rect(window, (180, 180, 180), snake_1)
+
+        snake_2 = pygame.Rect(200, 146, 50, 38) #the position of the second image
+        pygame.draw.rect(window, (180, 180, 180), snake_2)
+
+        snake_3 = pygame.Rect(255, 146, 50, 38) #the position of the third image
+        pygame.draw.rect(window, (180, 180, 180), snake_3)
+
+        #checks if one of the squares is clicked on and what snakedesign that schould be implemented
+        for event in pygame.event.get():
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                if snake_1.collidepoint(event.pos):
+                    snake_design = False
+                    yellow_snake = True
+                    game_play = True
+
+                elif snake_2.collidepoint(event.pos):
+                    snake_design = False
+                    pink_snake = True
+                    game_play = True
+
+                elif snake_3.collidepoint(event.pos):
+                    snake_design = False
+                    white_snake = True
+                    game_play = True
+                
+                
+                
+            elif event.type == pygame.QUIT:
+                pygame.quit()
+                exit()
 
     for event in pygame.event.get():
         if event.type == pygame.MOUSEBUTTONDOWN:
             exit_button = pygame.Rect(145, 146, 50, 38)
             if start_button.collidepoint(event.pos):
-                game_play = True
+                snake_design = True
                 
             elif rules_button.collidepoint(event.pos):
                 rules = True
