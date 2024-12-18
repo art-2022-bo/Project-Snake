@@ -9,12 +9,13 @@ pygame.init()
 
 # Game variables
 game_play = False
+
 head_x = 350  # Coordinates for the snakes head on the X-grid
 head_y = 350  # Coordinates for the snakes head on the Y-grid
 snake = [(head_x, head_y), (300, 300)]  # Snake represented as a list of segments (x, y)
 direction = "RIGHT"   # Initial direction
 changed_direction = False
-SCORE = 0
+Score = 0
 
 fruit_position = generate_fruit(block_size, snake)
 
@@ -23,6 +24,10 @@ pygame.mixer.Channel(0).set_volume(0.03) # Number changes the volume of the musi
 
 rules = False
 SNAKE_SPEED = 5  # Speed in pixels per frame
+
+
+
+
 
 # Game loop
 run = True
@@ -58,7 +63,7 @@ while run:
 
         # Check if snake eats food
         if abs(head_x - fruit_position[1]) < 30 and abs(head_y - fruit_position[2]) < 30:
-            SCORE += 1
+            Score += 1
             
             pygame.mixer.Channel(1).play(pygame.mixer.Sound("resources/eating_apple.wav"))
             pygame.mixer.Channel(1).set_volume(0.5)
@@ -66,7 +71,11 @@ while run:
             fruit_position = generate_fruit(block_size, snake)
         else:
             snake.pop()
-        draw_text(f"Score: {SCORE}", font, text_color, 10, 10)
+        draw_text(f"Score: {Score}", font, text_color, 10, 10)
+
+         #  background
+
+        
 
         # Draw the head that rotates.
         head_image = pygame.image.load("resources/snake_head_simple.png")
@@ -93,13 +102,18 @@ while run:
         collision_with_body = snake_head in snake[1:]
         
         if collision_with_border or collision_with_body:
+            
             game_play = False
-            generate_game_over(SCORE)
+            generate_game_over(Score)
             head_x = 350
             head_y = 350
             snake = [(head_x, head_y), (300, 300)]
             direction = "RIGHT"
-            SCORE = 0
+            Score = 0
+
+
+    
+        
 
     elif not rules: 
         # Add the background to the menu
@@ -129,6 +143,10 @@ while run:
 
         draw_text("RULES", font_menu, text_color, rules_button.x + 65, rules_button.y + 6)  
 
+        
+
+
+
     elif rules:
         rules_image = pygame.image.load("resources/rules_background.png")
         window.blit(rules_image, (0, 0))
@@ -146,18 +164,20 @@ while run:
     for event in pygame.event.get():
         if event.type == pygame.MOUSEBUTTONDOWN:
             exit_button = pygame.Rect(145, 146, 50, 38)
+
             if start_button.collidepoint(event.pos):
                 game_play = True
                 
+
             elif rules_button.collidepoint(event.pos):
                 rules = True
-                
-            elif exit_button.collidepoint(event.pos):
+            
+            elif rules and exit_button.collidepoint(event.pos):
                 rules = False
                             
-            elif event.type == pygame.QUIT:
-                pygame.quit()
-                exit()
+        if event.type == pygame.QUIT:
+            pygame.quit()
+            exit()
               
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_SPACE:
@@ -183,5 +203,6 @@ while run:
             pygame.quit()
             exit()
 
+    
     pygame.display.flip()
     pygame.time.Clock().tick(7)  # Controls Snake speed

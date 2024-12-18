@@ -70,9 +70,9 @@ def generate_game_over(score):
     draw_grid(block_size)
     #draw_borders()
     font_game_over = pygame.font.SysFont("arialblack", 40)
-    font_score = pygame.font.SysFont("arialblack", 20)
+    font_score = pygame.font.SysFont("arialblack", 25)
     draw_text("GAME OVER", font_game_over, text_color, 240, 295)
-    draw_text(f"Highscore: {score}", font_score, text_color, 300, 350)
+    draw_text(f"Score: {score}", font_score, text_color, 300, 350)
     pygame.display.update()
     pygame.time.delay(2200)
     
