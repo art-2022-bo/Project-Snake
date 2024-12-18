@@ -27,12 +27,12 @@ snake_design = False
 yellow_snake = False
 head_yellow = pygame.image.load("resources/yellow_head.png")
 body_yellow = pygame.image.load("resources/yellow_body.png")
-pink_snake = False
-head_pink = pygame.image.load("resources/pink_head.png")
-body_pink = pygame.image.load("resources/pink_body.png")
+red_snake = False
+head_red = pygame.image.load("resources/red_head.png")
+body_red = pygame.image.load("resources/red_body.png")
 white_snake = False
-head_white = pygame.image.load("resources/white_head2.png")
-body_white = pygame.image.load("resources/white_body2.png")
+head_white = pygame.image.load("resources/white_head.png")
+body_white = pygame.image.load("resources/white_body.png")
 
 image_snake_1 = pygame.image.load("resources/funny1.jpg")
 image_snake_2 = pygame.image.load("resources/funny2.jpg")
@@ -93,8 +93,8 @@ while run:
             snake_body = body_yellow
 
         elif pink_snake:
-            snake_head = head_pink
-            snake_body = body_pink
+            snake_head = head_red
+            snake_body = body_red
 
         elif white_snake:
             snake_head = head_white
