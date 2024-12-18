@@ -40,6 +40,8 @@ image_snake_1 = pygame.transform.scale(pygame.image.load("resources/yellow_snake
 image_snake_2 = pygame.transform.scale(pygame.image.load("resources/red_snake_image.png"), (170, 180))
 image_snake_3 = pygame.transform.scale(pygame.image.load("resources/white_snake_image.png"), (200, 160))
 
+outline_snake = pygame.transform.scale(pygame.image.load("resources/outline_snake.png"), (200, 160))
+
 game_background = pygame.image.load("resources/game_background.png")
 
 rules_image = pygame.image.load("resources/rules_background.png")
@@ -241,6 +243,30 @@ while run:
     if snake_design:
         window.blit(game_background, (0, 0))
 
+        snake_1 = window.blit(image_snake_1, (145, 115))
+        if snake_1.x + 75 <= mouse_x_pos <= snake_1.x + 130 and snake_1.y + 20 <= mouse_y_pos <= snake_1.y + 95:
+            window.blit(outline_snake, (145, 115))
+            
+        elif snake_1.x + 35 <= mouse_x_pos <= snake_1.x + 170 and snake_1.y + 90 <= mouse_y_pos <= snake_1.y + 155:
+            window.blit(outline_snake, (145, 115))
+
+        snake_2 = window.blit(image_snake_2, (415, 100))
+
+        if snake_2.x + 55 <= mouse_x_pos <= snake_2.x + 110 and snake_2.y + 30 <= mouse_y_pos <= snake_2.y + 105:
+            window.blit(outline_snake, (395, 115))
+            
+        elif snake_2.x + 20 <= mouse_x_pos <= snake_2.x + 150 and snake_2.y + 100 <= mouse_y_pos <= snake_2.y + 170:
+            window.blit(outline_snake, (395, 115))
+
+        snake_3 = window.blit(image_snake_1, (270, 365))
+
+        if snake_3.x + 75 <= mouse_x_pos <= snake_3.x + 130 and snake_3.y + 20 <= mouse_y_pos <= snake_3.y + 95:
+            window.blit(outline_snake, (270, 365))
+            
+        elif snake_3.x + 35 <= mouse_x_pos <= snake_3.x + 170 and snake_3.y + 90 <= mouse_y_pos <= snake_3.y + 155:
+            window.blit(outline_snake, (270, 365))
+        
+        """
         snake_1 = pygame.Rect(150, 100, 200, 200) #the position of the first image
         if snake_1.x <= mouse_x_pos <= snake_1.x + 200 and snake_1.y <= mouse_y_pos <= snake_1.y + 200:
             pygame.draw.rect(window, (0, 255, 0), snake_1)
@@ -264,6 +290,7 @@ while run:
             pygame.draw.rect(window, (250, 250, 250), snake_3)
         
         pygame.draw.rect(window, (255, 255, 255), pygame.Rect(285, 360, 180, 180))
+        """
 
         window.blit(image_snake_1, (145, 115))
         window.blit(image_snake_2, (415, 100))
