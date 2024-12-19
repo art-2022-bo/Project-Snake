@@ -2,7 +2,6 @@ import pygame
 from sys import exit
 from pygame import mixer
 from window_and_text import *
-#from window_and_text import generate_fruit
 from constants import *
 
 pygame.init()
@@ -78,7 +77,7 @@ while run:
         
 
         # Draw the head that rotates.
-        head_image = pygame.image.load("resources/snake_head_simple.png")
+        head_image = pygame.image.load("resources/red_head.png")
         if direction == "UP":
             window.blit(head_image, (snake[0][0], snake[0][1]))
         if direction == "LEFT":
@@ -93,7 +92,7 @@ while run:
 
         # Draw the body of the snake, segment[0], segment[1] are the x and y coordinates of the segment.
         for segment in snake[1:]:
-            body_image = pygame.image.load("resources/snake_body_simple.png")
+            body_image = pygame.image.load("resources/red_body.png")
             window.blit(body_image, (segment[0], segment[1], block_size, block_size))
         
         # Check for collisions
