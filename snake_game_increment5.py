@@ -30,6 +30,9 @@ pygame.mixer.Channel(0).set_volume(0.03) # Number changes the volume of the musi
 game_background = pygame.image.load("resources/game_background.png")
 info_background = pygame.image.load("resources/rules_background.png")
 
+mouse_x_pos, mouse_y_pos = pygame.mouse.get_pos()
+exit_button = create_exit_button(mouse_x_pos, mouse_y_pos)
+
 # Game loop
 run = True
 while run:
