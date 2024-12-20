@@ -1,6 +1,4 @@
 from sys import exit
-from window_and_text import *
-from constants import *
 from game_graphics import *
 from game_mechanics import *
 
