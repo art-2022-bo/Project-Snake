@@ -4,14 +4,13 @@ from game_mechanics import *
 
 pygame.init()
 
-
+#Global variables
 direction = "RIGHT"
 head_x = 350
 head_y = 350
 score = 0
 block_size = 50
 snake = [(350, 350), (300, 300)]
-high_scores_file = "high_scores.txt"
 fruit_position = generate_fruit(block_size, snake)
 
 rules = False
@@ -24,12 +23,15 @@ yellow_snake = False
 red_snake = False
 white_snake = False
 
+#Audio of the game
 pygame.mixer.Channel(0).play(pygame.mixer.Sound("resources/game_music.wav"), (-1)) 
 pygame.mixer.Channel(0).set_volume(0.03) # Number changes the volume of the music.
 
+#Renders backgrounds
 game_background = pygame.image.load("resources/game_background.png")
 info_background = pygame.image.load("resources/rules_background.png")
 
+#Detects mouse position when a button is pressed
 mouse_x_pos, mouse_y_pos = pygame.mouse.get_pos()
 exit_button = create_exit_button(mouse_x_pos, mouse_y_pos)
 
@@ -89,7 +91,7 @@ while run:
             snake_head = pygame.image.load("resources/white_head.png")
             snake_body = pygame.image.load("resources/white_body.png")
         
-        # Draw the head that rotates.
+        # Draw the head that rotates
         if direction == "UP":
             window.blit(snake_head, (snake[0][0], snake[0][1]))
         if direction == "LEFT":
@@ -114,7 +116,7 @@ while run:
         if collision_with_border or collision_with_body:
             pygame.mixer.Channel(2).play(pygame.mixer.Sound("resources/collision_sound.mp3"))
             pygame.mixer.Channel(2).set_volume(0.05)
-            save_scores(high_scores_file, score)
+            save_scores(score)
             game_play = False
             generate_game_over(score, block_size)
             head_x = 350
@@ -131,28 +133,28 @@ while run:
         window.blit(info_background, (0, 0))  # High Scores background
         
         exit_button = create_exit_button(mouse_x_pos, mouse_y_pos)
-        show_scores(high_scores_file)
+        show_scores()
         
     elif rules:
         window.blit(info_background, (0, 0))
         exit_button = create_exit_button(mouse_x_pos, mouse_y_pos)
 
-        draw_menu()
+        draw_rules()
     
     else:
         # Add the background to the menu
         background_image = generate_background()
         window.blit(background_image, (0, 0))
         
-        start_button = create_start_button(mouse_x_pos, mouse_y_pos)  # Rendering START button
-        rules_button = create_rules_button(mouse_x_pos, mouse_y_pos)  # Rendering RULES button
+        start_button = create_start_button(mouse_x_pos, mouse_y_pos)    # Rendering START button
+        rules_button = create_rules_button(mouse_x_pos, mouse_y_pos)    # Rendering RULES button
         scores_button = create_scores_button(mouse_x_pos, mouse_y_pos)  # Rendering SCORES button
     
-    # add the option to choose snake character before starting the game
+    # Add the option to choose snake character before starting the game
     if snake_design:
         snake_1, snake_2, snake_3 = pick_snake(mouse_x_pos, mouse_y_pos, game_background)
 
-        #checks if one of the squares is clicked on and what snakedesign that schould be implemented
+        #Checks what snake design should be implemented when it is pressed
         for event in pygame.event.get():
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if snake_1.collidepoint(event.pos):
@@ -195,7 +197,7 @@ while run:
                 exit()
         
         if event.type == pygame.KEYDOWN:
-            if game_play and not changed_direction:  # Control of the direction of Snake
+            if game_play and not changed_direction:  # Control the direction of Snake
                 if event.key == pygame.K_w or event.key == pygame.K_UP:
                     changed_direction = True
                     if direction != "DOWN":
@@ -217,7 +219,7 @@ while run:
                         direction = "RIGHT"
                         
         if event.type == pygame.QUIT:
-            save_scores(high_scores_file, score)
+            save_scores(score)
             pygame.quit()
             exit()
 

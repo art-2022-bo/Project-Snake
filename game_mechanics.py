@@ -3,15 +3,14 @@ import pygame
 from window_and_text import *
 
 def generate_fruit(block_size, snake):
-	apple_image = pygame.image.load(
-		"resources/apple.png")  # Does this image have to be loaded each time the function is called? Good question, probably not //Leo
+	apple_image = pygame.image.load("resources/apple.png")
 	
-	fruit_x = int(random.randint(0, window_width) / block_size) * block_size
-	fruit_y = int(random.randint(0, window_height) / block_size) * block_size
+	fruit_x = random.randint(0, (window_width // block_size) - 1) * block_size
+	fruit_y = random.randint(0, (window_height // block_size) - 1) * block_size
 	
 	while (fruit_x, fruit_y) in snake:
-		fruit_x = int(random.randint(0, window_width) / block_size) * block_size
-		fruit_y = int(random.randint(0, window_height) / block_size) * block_size
+		fruit_x = random.randint(0, (window_width // block_size) - 1) * block_size
+		fruit_y = random.randint(0, (window_height // block_size) - 1) * block_size
 	
 	return apple_image, fruit_x, fruit_y
 
@@ -28,7 +27,7 @@ def generate_game_over(score, block_size):
 	pygame.time.delay(2200)
 
 
-def save_scores(high_scores_file, score):
+def save_scores(score, high_scores_file = "high_scores.txt"):
 	try:
 		with open(high_scores_file, "a") as file:
 			file.write(f"{score}\n")
@@ -37,10 +36,10 @@ def save_scores(high_scores_file, score):
 		print(f"Error saving score: {e}")
 		
 		
-def show_scores(high_scores_file):
+def show_scores(high_scores_file = "high_scores.txt"):
 	draw_text("Top 3 High Scores:", font_menu, text_color, 220, 150)
 	
-	# Attempt to read and process high scores from the file
+	# Read and process high scores from the file
 	with open(high_scores_file, "r") as scores_file:
 		lines = scores_file.readlines()  # Read all lines from the file
 		scores = []
